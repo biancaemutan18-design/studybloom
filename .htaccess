@@ -1,0 +1,12 @@
+# Rules for Apache, the web server. It reads this file on every request.
+
+# Do not list the files in a folder.
+Options -Indexes
+
+RewriteEngine On
+
+# PHP can still use these folders, but browsers get "403 Forbidden".
+RewriteRule ^(config|database|docs|includes|tests)(/|$) - [F,NC]
+
+# Hidden files and folders, such as .git, hold private project history.
+RewriteRule (^|/)\. - [F]
