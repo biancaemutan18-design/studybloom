@@ -1,0 +1,907 @@
+/* ===== 1. Design tokens =====
+   Every color and size is named once here, then reused.
+   Change a value here and the whole website follows. */
+:root {
+    --color-background: #FAF9F6;
+    --color-primary: #C8B6E2;
+    --color-primary-hover: #BBA6DA;
+    --color-primary-dark: #6F5796; /* For small details that need strong contrast. */
+    --color-secondary: #E8DFF5;
+    --color-accent: #A7BFA3;
+    --color-text: #454545;
+    --color-muted: #6B6B6B;
+    --color-card: #FFFFFF;
+    --color-border: #E6E2EA;
+
+    /* Charts: one purple, from light (little study) to dark (a lot). */
+    --color-chart: #8E74BC;
+    --color-level-0: #F0EDF4;
+    --color-level-1: #D3C4EA;
+    --color-level-2: #B29BD8;
+    --color-level-3: #8E74BC;
+    --color-level-4: #5D4585;
+
+    --radius-card: 20px;
+    --radius-control: 12px;
+    --shadow-card: 0 4px 20px rgba(69, 69, 69, 0.07);
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 48px;
+}
+
+/* ===== 2. Base styles ===== */
+
+/* Include padding and borders in an element's width. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Make sure hidden elements stay hidden, whatever display value they have. */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+/* A clear outline for people who navigate with the keyboard. */
+:focus-visible {
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+/* Hidden on screen, but still read aloud by screen readers. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ===== 3. App layout and navigation ===== */
+.app {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: var(--space-4) var(--space-2);
+    background: var(--color-secondary);
+}
+
+.brand {
+    display: block;
+    margin-bottom: var(--space-4);
+    padding: 0 var(--space-2);
+    color: var(--color-text);
+    font-size: 1.375rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-list {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px var(--space-2);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.nav-link[aria-current="page"] {
+    background: var(--color-card);
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.content {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--space-5) var(--space-4);
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+/* margin-top: auto pushes the account area to the bottom of the sidebar. */
+.account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding: 0 var(--space-2);
+}
+
+.account-name {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== 4. Reusable components ===== */
+a {
+    color: var(--color-primary-dark);
+}
+
+.card {
+    padding: var(--space-4);
+    background: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.card-tinted {
+    background: var(--color-secondary);
+    box-shadow: none;
+}
+
+/* A card directly inside <body> stands alone in the middle of the page. */
+body > .card {
+    max-width: 480px;
+    margin: var(--space-5) auto;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-card);
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.button:hover {
+    border-color: var(--color-primary);
+}
+
+.button-primary {
+    border-color: transparent;
+    background: var(--color-primary);
+}
+
+.button-primary:hover {
+    border-color: transparent;
+    background: var(--color-primary-hover);
+}
+
+.button:disabled {
+    border-color: var(--color-border);
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* A button that looks like a link, for quieter actions. */
+.text-button {
+    flex-shrink: 0;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.alert {
+    margin: 0 0 var(--space-3);
+    padding: 12px var(--space-2);
+    border-radius: var(--radius-control);
+    list-style: none;
+}
+
+.alert-success {
+    background: #E6EFE4;
+}
+
+.alert-error {
+    background: #F8E3E1;
+    color: #7A2E28;
+}
+
+.form {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #8F8A95;
+    border-radius: var(--radius-control);
+    background: var(--color-card);
+    font-weight: 400;
+}
+
+.field input::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+.progress {
+    height: 14px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #EDF1EC;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+}
+
+.empty-state {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-1);
+}
+
+.empty-state .button {
+    margin-top: var(--space-2);
+}
+
+/* Login and registration */
+.auth-card {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.auth-card .brand {
+    margin: 0;
+    padding: 0;
+}
+
+.auth-card .alert {
+    margin: 0;
+}
+
+.settings-card {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 480px;
+}
+
+/* ===== 5. Dashboard ===== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-3);
+}
+
+.card-wide {
+    grid-column: 1 / -1;
+}
+
+.figure-large {
+    font-size: 3rem;
+    line-height: 1.1;
+}
+
+.goal-figures {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    margin: var(--space-3) 0 var(--space-2);
+}
+
+.goal-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-1);
+}
+
+.streak-figure {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+}
+
+.streak-figure .icon {
+    width: 40px;
+    height: 40px;
+    fill: var(--color-primary);
+    stroke: var(--color-primary-dark);
+}
+
+.week-dots {
+    display: flex;
+    justify-content: space-between;
+    max-width: 280px;
+    margin: var(--space-2) 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+}
+
+.week-dots li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+}
+
+.week-dot {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-primary-dark);
+    border-radius: 50%;
+}
+
+.week-dot.is-studied {
+    background: var(--color-primary-dark);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+    margin: var(--space-2) 0 0;
+}
+
+.stats dt {
+    color: var(--color-muted);
+}
+
+.stats dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stats .stats-note {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+/* ===== 6. Timer ===== */
+.timer-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+    gap: var(--space-3);
+}
+
+.timer-card {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+}
+
+.timer-type {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.timer-ring {
+    position: relative;
+    width: min(300px, 100%);
+}
+
+/* Circles start drawing at 3 o'clock. Rotating moves the start to 12 o'clock. */
+.timer-ring svg {
+    display: block;
+    width: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-progress {
+    fill: none;
+    stroke-width: 14;
+}
+
+.ring-track {
+    stroke: #F1ECF8;
+}
+
+/* dashoffset 0 = full circle, 100 = empty circle. */
+.ring-progress {
+    stroke: var(--color-primary);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+}
+
+/* timer.js adds .is-break to the card, which turns the ring green. */
+.is-break .ring-progress {
+    stroke: var(--color-accent);
+}
+
+.is-break .ring-track {
+    stroke: #EDF1EC;
+}
+
+/* The minimum height keeps the buttons still when a message appears. */
+.timer-message {
+    min-height: 1.6em;
+    max-width: 40ch;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.timer-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+}
+
+.timer-time {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums; /* Equal-width digits, so the time does not wobble. */
+}
+
+.timer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.timer-setup {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.timer-setup fieldset {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.timer-setup legend {
+    margin-bottom: var(--space-1);
+    padding: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.type-option {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    padding: 10px var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.type-option:hover {
+    border-color: var(--color-primary);
+}
+
+/* While a session is active, the other types cannot be chosen. */
+.type-option:has(input:disabled) {
+    cursor: not-allowed;
+}
+
+.type-option:has(input:disabled:not(:checked)) {
+    border-color: var(--color-border);
+    opacity: 0.55;
+}
+
+.field input:disabled {
+    opacity: 0.55;
+}
+
+.type-option input {
+    grid-row: span 2;
+    align-self: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-primary-dark);
+}
+
+.type-option .muted {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+/* :has() styles an element based on what is inside it. */
+.type-option:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-secondary);
+}
+
+.custom-fields {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+}
+
+.timer-setup:has(input[value="custom"]:checked) .custom-fields {
+    display: grid;
+}
+
+/* ===== 7. History ===== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.filter-links,
+.filter-dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-1);
+}
+
+.filter-links .button[aria-current] {
+    border-color: var(--color-primary);
+    background: var(--color-secondary);
+}
+
+.history-table {
+    width: 100%;
+    margin-top: var(--space-2);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.history-table th {
+    color: var(--color-muted);
+    font-weight: 600;
+    text-align: left;
+}
+
+.history-table th,
+.history-table td {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.history-subject {
+    overflow-wrap: anywhere; /* Break very long words instead of stretching the table. */
+}
+
+/* ===== 8. Analytics ===== */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.chart {
+    position: relative; /* Chart.js measures this box to size the chart. */
+    height: 240px;
+    margin: var(--space-2) 0;
+}
+
+summary {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chart-table {
+    width: 100%;
+    margin-top: var(--space-1);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.chart-table th:last-child,
+.chart-table td:last-child {
+    text-align: right;
+}
+
+/* Eight rows (a label and seven days), filled from top to bottom, week by week. */
+.calendar {
+    display: grid;
+    grid-template-rows: auto repeat(7, auto);
+    grid-template-columns: auto repeat(26, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 4px;
+    max-width: 760px;
+    margin-top: var(--space-2);
+}
+
+.calendar-weekday,
+.calendar-month {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.calendar-weekday {
+    align-self: center;
+    height: 0.75rem;
+    padding-right: 4px;
+}
+
+/* Month names may be wider than one column, so let them run over the next ones. */
+.calendar-month {
+    width: 0;
+    min-height: 1rem;
+    white-space: nowrap;
+}
+
+.calendar-day {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 4px;
+}
+
+.calendar .calendar-day:hover {
+    outline: 2px solid var(--color-primary-dark);
+}
+
+.level-0 { background: var(--color-level-0); }
+.level-1 { background: var(--color-level-1); }
+.level-2 { background: var(--color-level-2); }
+.level-3 { background: var(--color-level-3); }
+.level-4 { background: var(--color-level-4); }
+
+.calendar-details {
+    margin-top: var(--space-2);
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space-2);
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.calendar-legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.calendar-legend .calendar-day {
+    width: 14px;
+}
+
+/* ===== 9. Smaller screens ===== */
+@media (max-width: 960px) {
+    .dashboard-grid,
+    .timer-layout,
+    .analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* A wide table does not fit, so each row becomes a small list. */
+    .history-table,
+    .history-table tbody {
+        display: block;
+    }
+
+    .history-table thead {
+        display: none;
+    }
+
+    .history-table tr {
+        display: block;
+        padding: var(--space-2) 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .history-table tr:last-child {
+        border-bottom: 0;
+    }
+
+    .history-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-2);
+        padding: 2px 0;
+        border: 0;
+    }
+
+    .history-table td[data-label]::before {
+        content: attr(data-label);
+        color: var(--color-muted);
+    }
+}
+
+@media (max-width: 720px) {
+    .app {
+        display: block;
+    }
+
+    /* The sidebar becomes a simple top bar... */
+    .sidebar {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        height: auto;
+        padding: var(--space-2);
+    }
+
+    .brand {
+        margin: 0;
+        padding: 0;
+    }
+
+    .account {
+        gap: var(--space-2);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ...and its links become a bar at the bottom, within reach of the thumb. */
+    .sidebar nav {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 10;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--color-border);
+        background: var(--color-card);
+    }
+
+    .nav-list {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+    }
+
+    .nav-link {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 2px;
+        font-size: 0.75rem;
+    }
+
+    .nav-link[aria-current="page"] {
+        background: var(--color-secondary);
+    }
+
+    /* Extra space at the bottom, so the bar never covers the page. */
+    .content {
+        padding: var(--space-3) var(--space-2) 112px;
+    }
+
+    h1 {
+        font-size: 1.625rem;
+    }
+
+    .card {
+        padding: var(--space-3);
+    }
+
+    .calendar {
+        gap: 2px;
+    }
+
+    .calendar-day {
+        border-radius: 2px;
+    }
+}
+
+/* Respect people who turn off animations in their device settings. */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
