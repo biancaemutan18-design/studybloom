@@ -60,7 +60,7 @@ In XAMPP on Windows, use `C:\xampp\php\php.exe` instead of `php`.
 
 ## What I learned
 
-<!-- Write this part yourself. Employers want to read your own words. -->
+I'm happy that StudyBloom is finally on GitHub! I learned a lot while building it, especially about PHP, JavaScript, databases, and how everything works together. I know I still have a lot to learn, but I'm proud of how far I've come. This is just the beginning! 🌱
 
 ## Credits
 
