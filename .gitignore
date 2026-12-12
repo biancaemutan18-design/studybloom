@@ -1,0 +1,14 @@
+# Private settings: passwords must never reach GitHub
+config/settings.php
+
+# Files made by the operating system, editors and tools
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# Logs and database exports, which can contain private data
+*.log
+*.sql
+!database/studybloom.sql
